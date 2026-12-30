@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshat Dwivedi — Engineer &amp; Product</title>
+  <meta name="description" content="BITS Pilani B.E. ECE graduate (2022–2026) building dependable web products, ML/AWS data platforms, low-latency audio DSP, and evidence-led product strategy." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --white: #FFFFFF;
+      --soft: #EEEDE8;
+      --obsidian: #101114;
+      --charcoal: #1C1D20;
+      --ink: #141413;
+      --muted: #5A5953;
+      --line: rgba(20, 20, 19, 0.13);
+      --line-dark: rgba(255, 255, 255, 0.16);
+
+      --teal: #4F9DA6;
+      --ochre: #EBB43B;
+      --coral: #E45D5A;
+      --cobalt: #3B4CFF;
+      --lime: #C8F31D;
+      --emerald: #0B6E3B;
+
+      --display: 'Bricolage Grotesque', 'Inter', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.76, 0, 0.24, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* PRELOADER */
+    .preloader {
+      position: fixed; inset: 0; z-index: 500; background: var(--charcoal); color: #fff;
+      display: grid; place-items: center; transition: transform 0.9s var(--ease);
+    }
+    .preloader.done { transform: translateY(-108%); pointer-events: none; }
+    .preloader-curve {
+      position: absolute; left: -10%; right: -10%; bottom: -80px; height: 160px;
+      background: var(--charcoal); border-radius: 0 0 50% 50%;
+    }
+    .preloader-word {
+      display: flex; align-items: center; gap: 14px;
+      font-family: var(--display); font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 500; letter-spacing: -0.03em;
+    }
+    .preloader-word::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--ochre); }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 120;
+      padding: 24px clamp(20px, 3.6vw, 48px);
+      display: flex; justify-content: space-between; align-items: center;
+      mix-blend-mode: difference; color: #fff; pointer-events: none;
+    }
+    .nav a { pointer-events: auto; }
+    .nav-logo { font-family: var(--display); font-weight: 600; font-size: 0.96rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; }
+    .nav-spin { display: inline-block; transition: transform 0.7s var(--ease-out); }
+    .nav-logo:hover .nav-spin { transform: rotate(360deg); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 32px); font-size: 0.9rem; font-weight: 500; }
+    .nav-links a { position: relative; padding: 4px 0; }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 50%; bottom: -4px;
+      width: 5px; height: 5px; border-radius: 50%; background: #fff;
+      transform: translateX(-50%) scale(0); transition: transform 0.3s var(--ease-out);
+    }
+    .nav-links a:hover::after { transform: translateX(-50%) scale(1); }
+    @media (max-width: 640px) { .nav-links a.hide-sm { display: none; } }
+
+    /* ============================================================
+       HERO — UNIFIED PORTFOLIO CANVAS (#FFFFFF) + CLEAN BLENDING
+       - Both worlds sit on pure #FFFFFF matching the page below
+       - Center oval clear-zone tracks --shift so grid/doodles
+         frame your flanks without bleeding through your face/shirt
+    ============================================================ */
+    .hero {
+      position: relative; width: 100%; height: 96svh; min-height: 600px; max-height: 920px;
+      background: var(--white); color: var(--ink);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(20, 20, 19, 0.07);
+      --split: 50%; --shift: 0px; --zoom: 1;
+      touch-action: pan-y;
+    }
+
+    /* Soft fade at bottom so shoulders & artwork melt seamlessly into manifesto */
+    .hero::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 84px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+      z-index: 15; pointer-events: none;
+    }
+
+    .hero-world { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+
+    /* RIGHT / BASE — #FFFFFF canvas + subtle far-right warm glow + doodles */
+    .hero-world-product {
+      background:
+        radial-gradient(circle at 100% 50%, rgba(235, 180, 59, 0.085) 0%, transparent 44%),
+        radial-gradient(circle at 86% 88%, rgba(79, 157, 166, 0.075) 0%, transparent 38%),
+        #FFFFFF;
+      z-index: 1;
+    }
+
+    /* Clear-zone mask keeps doodles/grid OFF your white face & shirt */
+    .flank-decor {
+      position: absolute; inset: 0; pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 21% 58% at calc(50% + var(--shift)) 62%, transparent 0%, transparent 64%, #000 100%);
+      mask-image: radial-gradient(ellipse 21% 58% at calc(50% + var(--shift)) 62%, transparent 0%, transparent 64%, #000 100%);
+    }
+
+    .messy-doodles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .sticky {
+      position: absolute; padding: 11px 14px;
+      font-family: var(--serif); font-style: italic;
+      font-size: clamp(0.95rem, 1.25vw, 1.18rem); line-height: 1.15;
+      color: #1F1E1A; border-radius: 3px 3px 10px 3px;
+      box-shadow: 0 10px 24px rgba(20, 20, 19, 0.07); pointer-events: none;
+    }
+    .sticky-1 { right: 4.5%; top: 18%; background: #FCE181; transform: rotate(7deg); }
+    .sticky-2 { right: 11%; bottom: 20%; background: #FBC8C7; transform: rotate(-7deg); }
+    .sticky-3 { right: 3.5%; bottom: 10%; background: #C2E5E8; transform: rotate(5deg); }
+    .sticky-tape {
+      position: absolute; top: -7px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 34px; height: 12px; background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(20, 20, 19, 0.06);
+    }
+
+    /* LEFT / CLIPPED — #FFFFFF canvas + subtle far-left cool glow + blueprint grid */
+    .hero-world-engineer {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(59, 76, 255, 0.065) 0%, transparent 44%),
+        #FFFFFF;
+      z-index: 2;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      will-change: clip-path;
+    }
+
+    .tech-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(59, 76, 255, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 76, 255, 0.075) 1px, transparent 1px),
+        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    }
+    .tech-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .tech-spec {
+      position: absolute; font-family: var(--mono); font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(30, 41, 59, 0.64); padding: 5px 9px;
+      border: 1px solid rgba(59, 76, 255, 0.2);
+      background: rgba(255, 255, 255, 0.85); pointer-events: none;
+    }
+    .ts-1 { left: 3.5%; top: 18%; }
+    .ts-2 { left: 10%; bottom: 20%; }
+    .ts-3 { left: 3.5%; bottom: 10%; }
+    .ts-4 { left: 18%; top: 13%; border-style: dashed; color: var(--cobalt); }
+
+    /* ARTWORK LAYERS — clipped pure whites blend seamlessly into #FFFFFF */
+    .art-frame {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 92%;
+      display: flex; align-items: flex-end; justify-content: center; pointer-events: none;
+      transform: translate3d(var(--shift), 0, 0) scale(var(--zoom));
+      transform-origin: center 32%; will-change: transform;
+    }
+    .portrait-art {
+      width: 100%; height: 100%; max-width: 1580px;
+      object-fit: contain; object-position: center bottom;
+      mix-blend-mode: multiply;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .art-product { filter: brightness(1.03) contrast(1.04) saturate(1.03); }
+    .art-engineer { filter: brightness(1.05) contrast(1.1); }
+
+    .hero-copy {
+      position: absolute; inset: 0; z-index: 20; max-width: 1440px; margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 72px);
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .flank { max-width: 280px; will-change: transform, opacity; transition: opacity 0.2s linear; }
+    .flank-right { text-align: right; }
+    .flank-kicker { display: block; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: #6E6D68; margin-bottom: 10px; }
+    .flank-title { margin: 0 0 12px; line-height: 0.92; letter-spacing: -0.045em; }
+    .flank-left .flank-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 4.9vw, 4.7rem); color: var(--ink); }
+    .flank-left .flank-title .bracket { color: var(--cobalt); font-weight: 400; }
+    .flank-right .flank-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(3.3rem, 5.7vw, 5.5rem); color: var(--ink); }
+    .flank-desc { margin: 0; font-size: clamp(0.88rem, 1.05vw, 0.98rem); line-height: 1.56; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .hero { height: 82svh; min-height: 520px; }
+      .sticky, .tech-spec { display: none; }
+      .flank-decor {
+        -webkit-mask-image: radial-gradient(ellipse 36% 48% at 50% 66%, transparent 0%, transparent 62%, #000 100%);
+        mask-image: radial-gradient(ellipse 36% 48% at 50% 66%, transparent 0%, transparent 62%, #000 100%);
+      }
+      .hero-copy { align-items: flex-start; padding-top: 94px; padding-left: 20px; padding-right: 20px; }
+      .flank-desc, .flank-kicker { display: none; }
+      .flank-left .flank-title { font-size: 2.1rem; }
+      .flank-right .flank-title { font-size: 2.5rem; }
+      .art-frame { height: 78%; }
+    }
+
+    /* MANIFESTO */
+    .manifesto { background: var(--white); padding: clamp(88px, 12vw, 156px) clamp(24px, 6vw, 96px) clamp(64px, 9vw, 112px); }
+    .manifesto-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.72fr); gap: clamp(36px, 6vw, 92px); align-items: start; }
+    @media (max-width: 860px) { .manifesto-grid { grid-template-columns: 1fr; } }
+    .manifesto-lead { margin: 0; font-family: var(--display); font-size: clamp(1.85rem, 3.2vw, 2.9rem); font-weight: 400; line-height: 1.24; letter-spacing: -0.03em; }
+    .manifesto-lead em { font-family: var(--serif); font-style: italic; font-size: 1.12em; color: var(--cobalt); }
+    .manifesto-side p { margin: 0 0 36px; font-size: 1rem; line-height: 1.68; color: var(--muted); }
+
+    .orb-btn {
+      position: relative; width: 172px; height: 172px; border-radius: 50%;
+      background: var(--charcoal); color: #fff; display: grid; place-items: center;
+      font-family: var(--display); font-size: 0.96rem; font-weight: 500;
+      overflow: hidden; transition: transform 0.22s ease-out;
+    }
+    .orb-btn .orb-fill { position: absolute; left: 50%; top: 105%; width: 180%; height: 180%; border-radius: 50%; background: var(--cobalt); transform: translate(-50%, 0); transition: top 0.55s var(--ease); }
+    .orb-btn:hover .orb-fill { top: -35%; }
+    .orb-btn span { position: relative; z-index: 2; pointer-events: none; }
+    .orb-btn.cobalt { background: var(--cobalt); }
+    .orb-btn.cobalt .orb-fill { background: #2635D9; }
+    @media (max-width: 640px) { .orb-btn { width: 142px; height: 142px; } }
+
+    .whisper-metrics {
+      max-width: 1280px; margin: clamp(54px, 8vw, 90px) auto 0; padding: 28px 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    @media (max-width: 820px) { .whisper-metrics { grid-template-columns: repeat(2, 1fr); } }
+    .w-metric strong { display: block; font-family: var(--display); font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+    .w-metric strong span { color: var(--cobalt); }
+    .w-metric > span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+
+    .caps-strip { max-width: 1280px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    @media (max-width: 820px) { .caps-strip { grid-template-columns: repeat(2, 1fr); gap: 22px; } }
+    .cap-col h5 { margin: 0 0 8px; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cobalt); }
+    .cap-col p { margin: 0; font-size: 0.87rem; line-height: 1.56; color: var(--muted); }
+
+    /* WORK LIST */
+    .work-section { background: var(--white); padding: 20px clamp(24px, 6vw, 96px) clamp(88px, 11vw, 146px); }
+    .work-container { max-width: 1280px; margin: 0 auto; }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #8E8D86; margin-bottom: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .work-list { border-top: 1px solid var(--line); }
+    .work-row {
+      display: grid; grid-template-columns: 44px minmax(0, 1.35fr) auto auto;
+      align-items: center; gap: 24px; padding: clamp(30px, 4.4vw, 54px) clamp(8px, 2vw, 32px);
+      border-bottom: 1px solid var(--line); cursor: pointer;
+      transition: padding 0.45s var(--ease-out), opacity 0.35s var(--ease-out);
+    }
+    .work-row:hover { padding-left: clamp(20px, 3.6vw, 48px); padding-right: clamp(20px, 3.6vw, 48px); }
+    .work-idx { font-family: var(--mono); font-size: 0.76rem; color: #8E8D86; }
+    .work-row-name { margin: 0; font-family: var(--display); font-size: clamp(2.3rem, 5.2vw, 4.8rem); font-weight: 400; letter-spacing: -0.04em; line-height: 0.96; }
+    .work-row-hook { margin: 6px 0 0; font-size: 0.92rem; color: var(--muted); max-width: 520px; }
+    .work-list:hover .work-row:not(:hover) { opacity: 0.32; }
+    .work-pill-metric { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: rgba(59, 76, 255, 0.08); color: var(--cobalt); white-space: nowrap; }
+    .work-row-meta { text-align: right; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; min-width: 145px; }
+    .work-row-meta strong { font-weight: 500; font-size: 0.92rem; }
+    .work-row-meta span { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+    @media (max-width: 900px) {
+      .work-row { grid-template-columns: 1fr; gap: 10px; padding: 28px 2px; }
+      .work-idx { display: none; }
+      .work-pill-metric { width: fit-content; }
+      .work-row-meta { text-align: left; flex-direction: row; gap: 14px; min-width: 0; }
+      .work-row:hover { padding-left: 2px; padding-right: 2px; }
+    }
+
+    .preview-window {
+      position: fixed; top: 0; left: 0; width: 420px; height: 280px;
+      overflow: hidden; pointer-events: none; z-index: 95;
+      background: #111214; border-radius: 4px; transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.42s var(--ease); box-shadow: 0 32px 70px rgba(0, 0, 0, 0.28);
+    }
+    .preview-window.active { transform: translate(-50%, -50%) scale(1); }
+    .preview-slider { width: 100%; height: 100%; transition: transform 0.55s var(--ease); }
+    .preview-slide { width: 100%; height: 280px; overflow: hidden; background: #141519; }
+    .preview-cursor {
+      position: fixed; top: 0; left: 0; width: 78px; height: 78px; border-radius: 50%;
+      background: var(--cobalt); color: #fff; font-family: var(--display); font-size: 0.86rem;
+      display: grid; place-items: center; pointer-events: none; z-index: 98;
+      transform: translate(-50%, -50%) scale(0); transition: transform 0.32s var(--ease-out);
+    }
+    .preview-cursor.active { transform: translate(-50%, -50%) scale(1); }
+    @media (hover: none), (max-width: 900px) { .preview-window, .preview-cursor { display: none; } }
+
+    .shot-tile { width: 100%; height: 100%; position: relative; overflow: hidden; background: #121318; cursor: pointer; }
+    .shot-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s var(--ease-out); }
+    .reel-item:hover .shot-tile img { transform: scale(1.045); }
+    .shot-label {
+      position: absolute; left: 12px; bottom: 12px; padding: 6px 11px; border-radius: 999px;
+      background: rgba(14, 15, 18, 0.8); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px); font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .svg-plate { width: 100%; height: 100%; display: block; cursor: pointer; }
+
+    .reel-section { background: var(--white); padding: 12px 0 clamp(80px, 10vw, 138px); overflow: hidden; }
+    .reel-row { display: flex; gap: 24px; width: 124vw; margin-left: -12vw; margin-bottom: 24px; will-change: transform; }
+    .reel-item { flex: 0 0 clamp(300px, 29vw, 440px); aspect-ratio: 16 / 10; overflow: hidden; background: #14151A; border: 1px solid rgba(20,20,19,0.08); box-shadow: 0 12px 34px rgba(0,0,0,0.06); }
+    @media (max-width: 700px) { .reel-row { width: auto; margin-left: 0; padding: 0 18px; overflow-x: auto; } .reel-item { flex: 0 0 84vw; } }
+
+    /* EXPERIENCE */
+    .exp-section { background: var(--soft); padding: clamp(88px, 12vw, 152px) clamp(24px, 6vw, 96px) 0; }
+    .exp-inner { max-width: 1280px; margin: 0 auto; }
+    .spread-heading { margin: 0 0 50px; font-family: var(--display); font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; }
+    .spread-heading em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--cobalt); }
+    .exp-list { border-top: 1px solid var(--line); }
+    .exp-row { display: grid; grid-template-columns: 180px minmax(0, 1.1fr) minmax(0, 1.2fr); gap: 28px; padding: 34px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    @media (max-width: 860px) { .exp-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; } }
+    .exp-date { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); padding-top: 6px; }
+    .exp-role h3 { margin: 0 0 4px; font-family: var(--display); font-size: 1.55rem; font-weight: 600; letter-spacing: -0.025em; }
+    .exp-role span { font-size: 0.94rem; color: var(--cobalt); font-weight: 500; }
+    .exp-bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .exp-bullets li { position: relative; padding-left: 16px; font-size: 0.94rem; line-height: 1.55; color: var(--muted); }
+    .exp-bullets li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--cobalt); }
+    .exp-bullets strong { color: var(--ink); }
+
+    .edu-grid { display: grid; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 36px; margin-top: 56px; padding-bottom: 72px; border-bottom: 1px solid var(--line); }
+    @media (max-width: 900px) { .edu-grid { grid-template-columns: 1fr; gap: 30px; } }
+    .edu-block h5 { margin: 0 0 14px; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #8E8D86; }
+    .edu-block h4 { margin: 0 0 4px; font-family: var(--display); font-size: 1.22rem; font-weight: 600; letter-spacing: -0.02em; }
+    .edu-block p { margin: 0 0 14px; font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
+    .edu-block p:last-child { margin-bottom: 0; }
+    .cert-pill { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 500; margin: 0 6px 8px 0; }
+
+    /* RESEARCH */
+    .editorial-section { background: var(--soft); padding: 72px clamp(24px, 6vw, 96px) clamp(88px, 12vw, 156px); position: relative; z-index: 2; }
+    .editorial-inner { max-width: 1280px; margin: 0 auto; }
+    .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-bottom: clamp(68px, 9vw, 112px); }
+    @media (max-width: 860px) { .research-grid { grid-template-columns: 1fr; } }
+    .research-card { border-top: 1.5px solid var(--ink); padding-top: 24px; cursor: pointer; transition: transform 0.3s var(--ease-out); }
+    .research-card:hover { transform: translateY(-3px); }
+    .research-num { font-family: var(--serif); font-style: italic; font-size: 3.3rem; line-height: 0.9; color: var(--cobalt); margin-bottom: 16px; }
+    .research-card h3 { margin: 0 0 12px; font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+    .research-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.96rem; line-height: 1.62; }
+    .research-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .r-tag { font-family: var(--mono); font-size: 0.68rem; padding: 4px 10px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--ink); }
+    .research-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--line); }
+
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-top: 48px; border-top: 1px solid var(--line); }
+    @media (max-width: 780px) { .pillars { grid-template-columns: 1fr; } }
+    .pillar-num { font-family: var(--mono); font-size: 0.72rem; color: var(--cobalt); margin-bottom: 10px; display: block; }
+    .pillar h4 { margin: 0 0 8px; font-family: var(--display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+    .pillar p { margin: 0; font-size: 0.94rem; color: var(--muted); line-height: 1.6; }
+
+    /* ARCH + FOOTER */
+    .arch-wrapper { position: relative; height: 110px; background: var(--charcoal); overflow: hidden; z-index: 3; }
+    .arch-shape {
+      position: absolute; left: -10%; width: 120%; top: -120%; height: 220%;
+      background: var(--soft); border-radius: 0 0 50% 50%;
+      box-shadow: 0 60px 60px rgba(0, 0, 0, 0.35); transform-origin: center top; will-change: transform;
+    }
+
+    .footer { background: var(--charcoal); color: #fff; padding: clamp(68px, 8.5vw, 112px) clamp(24px, 6vw, 96px) 38px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-heading-wrap { display: flex; align-items: center; gap: clamp(16px, 2vw, 24px); margin-bottom: 0; }
+    .footer-avatar {
+      width: clamp(54px, 5.8vw, 82px); height: clamp(54px, 5.8vw, 82px); border-radius: 50%;
+      overflow: hidden; background: #fff;
+      display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 2rem; flex-shrink: 0;
+    }
+    .footer-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+    .footer-title {
+      margin: 0; font-family: var(--display);
+      font-size: clamp(2.2rem, 5.2vw, 5rem);
+      font-weight: 400; line-height: 1; letter-spacing: -0.045em;
+      white-space: nowrap;
+    }
+    .footer-rule-wrap { position: relative; margin: 108px 0 132px; border-top: 1px solid var(--line-dark); }
+    .footer-orb-pos { position: absolute; right: clamp(16px, 6vw, 96px); top: 0; transform: translateY(-50%); z-index: 3; }
+
+    .footer-pills { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; position: relative; z-index: 2; }
+    .pill-dark {
+      position: relative; display: inline-flex; padding: 15px 24px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; font-size: 0.9rem;
+      overflow: hidden; transition: border-color 0.35s var(--ease-out);
+    }
+    .pill-dark::before { content: ''; position: absolute; left: 50%; top: 110%; width: 140%; height: 220%; border-radius: 50%; background: var(--cobalt); transform: translate(-50%, 0); transition: top 0.5s var(--ease); }
+    .pill-dark:hover { border-color: var(--cobalt); }
+    .pill-dark:hover::before { top: -55%; }
+    .pill-dark span { position: relative; z-index: 1; }
+
+    @media (max-width: 640px) {
+      .footer-title { white-space: normal; font-size: 2.3rem; }
+      .footer-rule-wrap { margin: 84px 0 104px; }
+      .footer-orb-pos { right: 12px; }
+    }
+
+    .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 26px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .fb-group { display: flex; gap: 32px; flex-wrap: wrap; }
+    .fb-label { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); margin-bottom: 6px; }
+    .fb-val { font-size: 0.9rem; color: #fff; }
+    .fb-val a:hover { color: #A9B5FF; }
+
+    /* CASE STUDY DRAWER */
+    .backdrop { position: fixed; inset: 0; z-index: 250; background: rgba(16, 17, 20, 0.68); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.4s var(--ease-out); }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; width: min(840px, 100vw); height: 100vh; background: var(--white); color: var(--ink); z-index: 260; transform: translateX(100%); transition: transform 0.55s var(--ease); overflow-y: auto; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-top { position: sticky; top: 0; z-index: 4; background: rgba(255,255,255,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .drawer-close { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); font-size: 1.25rem; display: grid; place-items: center; transition: all 0.28s var(--ease-out); }
+    .drawer-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .drawer-body { padding: 28px 32px 64px; }
+    @media (max-width: 600px) { .drawer-top, .drawer-body { padding-left: 18px; padding-right: 18px; } }
+
+    .drawer-stage { width: 100%; aspect-ratio: 16 / 10; background: #101116; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 12px; }
+    .drawer-stage img { width: 100%; height: 100%; object-fit: contain; background: #0E0F12; }
+    .drawer-caption { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; gap: 12px; }
+    .gallery-thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 24px; }
+    .g-thumb { flex: 0 0 112px; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; border: 2px solid transparent; opacity: 0.62; transition: all 0.2s var(--ease-out); background: #141519; padding: 0; }
+    .g-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .g-thumb.active, .g-thumb:hover { opacity: 1; border-color: var(--cobalt); }
+
+    .drawer-title { margin: 0 0 10px; font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+    .drawer-subtitle { margin: 0 0 14px; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--cobalt); }
+    .drawer-lead { margin: 0 0 26px; font-size: 1.04rem; line-height: 1.62; color: var(--muted); }
+    .d-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+    @media (max-width: 520px) { .d-stats { grid-template-columns: 1fr 1fr; } }
+    .d-stats strong { display: block; font-family: var(--display); font-size: 1.55rem; font-weight: 600; letter-spacing: -0.04em; color: var(--cobalt); }
+    .d-stats span { font-size: 0.78rem; color: var(--muted); }
+
+    .rice-bars { display: grid; gap: 12px; margin-bottom: 24px; }
+    .rice-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; }
+    .rice-row strong { font-size: 0.92rem; }
+    .rice-row .rice-score { font-family: var(--mono); font-size: 0.82rem; font-weight: 500; color: var(--emerald); }
+    .rice-track { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .rice-fill { height: 100%; border-radius: 999px; background: var(--emerald); }
+    .rice-note { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); margin-top: -2px; }
+
+    .funnel-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
+    @media (max-width: 580px) { .funnel-strip { grid-template-columns: repeat(2, 1fr); } }
+    .f-step { padding: 12px 14px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
+    .f-step.leak { background: #FFF1F2; border-color: rgba(225, 29, 72, 0.3); }
+    .f-step span { display: block; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .f-step.leak span { color: #BE123C; }
+    .f-step strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+    .f-step small { font-size: 0.74rem; color: var(--muted); line-height: 1.35; display: block; }
+
+    .d-sec { margin-bottom: 26px; }
+    .d-sec h4 { margin: 0 0 12px; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #8E8D86; }
+    .d-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .d-list li { position: relative; padding-left: 18px; font-size: 0.95rem; line-height: 1.58; }
+    .d-list li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--cobalt); }
+    .d-caveat { background: #FAF5EB; border-left: 3px solid #D97706; padding: 14px 18px; font-size: 0.87rem; line-height: 1.55; color: #6B4206; margin: 26px 0; }
+    .d-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .btn-solid { padding: 13px 24px; border-radius: 999px; background: var(--charcoal); color: #fff; font-size: 0.88rem; font-weight: 500; transition: background 0.25s var(--ease-out); }
+    .btn-solid:hover { background: var(--cobalt); }
+    .btn-line { padding: 13px 24px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.88rem; font-weight: 500; }
+    .btn-line:hover { border-color: var(--ink); }
+
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 16px); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 0.86rem; opacity: 0; pointer-events: none; z-index: 400; transition: all 0.35s var(--ease-out); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader { display: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-word" id="preloaderWord">Hello</div>
+    <div class="preloader-curve"></div>
+  </div>
+
+  <nav class="nav">
+    <a href="#top" class="nav-logo"><span class="nav-spin">©</span> Akshat Dwivedi</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#research" class="hide-sm">Research</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO — UNIFIED WHITE PORTFOLIO CANVAS WITH CLEAN FLANKING BLEND -->
+  <header class="hero" id="top">
+    <div class="hero-world hero-world-product">
+      <div class="flank-decor" aria-hidden="true">
+        <svg class="messy-doodles" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="1270" cy="200" r="160" fill="#EBB43B" opacity="0.13"/>
+          <ellipse cx="1180" cy="610" rx="170" ry="110" fill="#E45D5A" opacity="0.11" transform="rotate(-14 1180 610)"/>
+          <circle cx="1360" cy="540" r="110" fill="#4F9DA6" opacity="0.13"/>
+
+          <path d="M1070,245 C1110,200 1155,260 1195,212 C1230,170 1270,226 1318,188" stroke="#E45D5A" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.44"/>
+          <path d="M1120,480 Q1195,425 1242,510" stroke="#141413" stroke-width="2" fill="none" stroke-dasharray="6 7" opacity="0.28"/>
+          <path d="M1232,498 L1243,512 L1226,511" stroke="#141413" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.28"/>
+          <path d="M1285,330 C1316,300 1358,360 1324,390 C1290,420 1262,366 1302,344" stroke="#EBB43B" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.54"/>
+          <path d="M1060,670 q16,-18 32,0 t32,0 t32,0" stroke="#4F9DA6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.45"/>
+
+          <circle cx="1190" cy="116" r="6" fill="#E45D5A" opacity="0.5"/>
+          <circle cx="1330" cy="295" r="5" fill="#4F9DA6" opacity="0.5"/>
+          <circle cx="1265" cy="675" r="8" fill="#EBB43B" opacity="0.46"/>
+        </svg>
+
+        <div class="sticky sticky-1"><span class="sticky-tape"></span>why do<br />users churn?</div>
+        <div class="sticky sticky-2"><span class="sticky-tape"></span>RICE 480!<br />test first</div>
+        <div class="sticky sticky-3"><span class="sticky-tape"></span>−₹59.4<br />gap → 0</div>
+      </div>
+
+      <div class="art-frame">
+        <img class="portrait-art art-product" src="akshat-product.png" alt="Akshat Dwivedi — painted product portrait" />
+      </div>
+    </div>
+
+    <div class="hero-world hero-world-engineer">
+      <div class="flank-decor" aria-hidden="true">
+        <div class="tech-grid"></div>
+        <svg class="tech-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="240" cy="410" r="180" fill="none" stroke="rgba(59,76,255,0.14)" stroke-width="1"/>
+          <circle cx="240" cy="410" r="275" fill="none" stroke="rgba(59,76,255,0.1)" stroke-width="1" stroke-dasharray="6 6"/>
+          <line x1="0" y1="410" x2="520" y2="410" stroke="rgba(59,76,255,0.12)" stroke-width="1"/>
+          <line x1="240" y1="0" x2="240" y2="820" stroke="rgba(59,76,255,0.12)" stroke-width="1"/>
+          <path d="M40,310 L150,310 L190,350 L280,350" fill="none" stroke="rgba(59,76,255,0.24)" stroke-width="1.3"/>
+          <path d="M60,520 L175,520 L205,490 L290,490" fill="none" stroke="rgba(15,23,42,0.15)" stroke-width="1.1"/>
+          <circle cx="150" cy="310" r="3" fill="#3B4CFF" opacity="0.5"/>
+          <circle cx="190" cy="350" r="3" fill="#3B4CFF" opacity="0.5"/>
+          <g stroke="rgba(59,76,255,0.38)" stroke-width="1.2">
+            <path d="M96,86 v20 M86,96 h20"/>
+            <path d="M380,192 v16 M372,200 h16"/>
+            <path d="M168,664 v16 M160,672 h16"/>
+          </g>
+        </svg>
+
+        <div class="tech-spec ts-1">SYS // 01 · 2026</div>
+        <div class="tech-spec ts-2">PR-AUC 0.99 · −87%</div>
+        <div class="tech-spec ts-3">WASAPI · 32→8 MS</div>
+        <div class="tech-spec ts-4">AWS · 33/33 PASS</div>
+      </div>
+
+      <div class="art-frame">
+        <img class="portrait-art art-engineer" src="akshat-engineer.png" alt="Akshat Dwivedi — pencil sketch engineer portrait" />
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="flank flank-left" id="flankLeft">
+        <span class="flank-kicker">01 / Systems &amp; Code</span>
+        <h1 class="flank-title"><span class="bracket">&lt;</span>engineer<span class="bracket">&gt;</span></h1>
+        <p class="flank-desc">ML pipelines, FastAPI backends, AWS data platforms &amp; low-latency audio DSP.</p>
+      </div>
+
+      <div class="flank flank-right" id="flankRight">
+        <span class="flank-kicker">02 / Strategy &amp; Growth</span>
+        <h2 class="flank-title">product</h2>
+        <p class="flank-desc">Unit economics, retention metrics &amp; trust-first UX to decide <em>what</em> gets built.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="about">
+    <div class="manifesto-grid reveal">
+      <p class="manifesto-lead">
+        Turning messy <em>evidence</em> into decisions people can trust—comfortable owning both the system underneath and the product call on top.
+      </p>
+      <div class="manifesto-side">
+        <p>
+          I’m Akshat, a B.E. ECE graduate from BITS Pilani (2022–2026). I ship end-to-end—from AWS data pipelines and ML models to low-latency audio DSP and strategy decks grounded in real filings.
+        </p>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="orb-btn magnetic">
+          <div class="orb-fill"></div>
+          <span>Resume PDF ↓</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="whisper-metrics reveal">
+      <div class="w-metric"><strong>87<span>%</span></strong><span>Fewer fraud alerts · MuleNet</span></div>
+      <div class="w-metric"><strong>354</strong><span>Automated tests · critiSizer</span></div>
+      <div class="w-metric"><strong>97<span>%</span></strong><span>Cost saved · Pyrotech PM</span></div>
+      <div class="w-metric"><strong>32→8<span>ms</span></strong><span>Audio latency traced · STYLO</span></div>
+    </div>
+
+    <div class="caps-strip reveal">
+      <div class="cap-col"><h5>Languages &amp; Front End</h5><p>Python, TypeScript, JavaScript, SQL, MATLAB, React, Vite, React Flow, HTML/CSS</p></div>
+      <div class="cap-col"><h5>Back End &amp; AI/ML</h5><p>FastAPI, REST APIs, PostgreSQL, NetworkX, LightGBM, scikit-learn, Explainable AI (SHAP)</p></div>
+      <div class="cap-col"><h5>Cloud &amp; Data</h5><p>AWS (S3, Lambda, Athena, Glue, IAM), Terraform, PySpark, Apache Airflow, Apache Iceberg</p></div>
+      <div class="cap-col"><h5>Systems &amp; Product</h5><p>Multithreading, Win32 Raw Input / HID, WASAPI, PySide6, Docker, NextLeap PM, Accenture Sim</p></div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="work-section" id="work">
+    <div class="work-container">
+      <div class="eyebrow">
+        <span>Selected work — 2025 / 2026</span>
+      </div>
+      <div class="work-list" id="workList"></div>
+    </div>
+  </section>
+
+  <!-- OPPOSING-SCROLL GALLERY -->
+  <section class="reel-section" aria-label="Visual project gallery">
+    <div class="reel-row" id="reelTop"></div>
+    <div class="reel-row" id="reelBottom"></div>
+  </section>
+
+  <!-- EXPERIENCE, LEADERSHIP & EDUCATION -->
+  <section class="exp-section" id="experience">
+    <div class="exp-inner">
+      <div class="eyebrow"><span>Experience &amp; Background</span><span>2022 – 2026</span></div>
+      <h2 class="spread-heading reveal">Shipped in <em>startups</em>, modeled in industry.</h2>
+
+      <div class="exp-list reveal">
+        <div class="exp-row">
+          <div class="exp-date">APR – AUG 2025</div>
+          <div class="exp-role">
+            <h3>The 3AM Couch</h3>
+            <span>Website Manager · Mental Health Startup</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Reported directly to the founder, owning the website—the startup’s main channel for its young-adult audience.</li>
+            <li>Improved <strong>load speed by 25%</strong> for thousands of users while maintaining <strong>99.9% uptime</strong>.</li>
+            <li>Coordinated across content, design, and technical teams, lifting <strong>site engagement by 20%</strong>.</li>
+          </ul>
+        </div>
+        <div class="exp-row">
+          <div class="exp-date">MAY – JUL 2024</div>
+          <div class="exp-role">
+            <h3>Pyrotech Electronics Pvt Ltd</h3>
+            <span>Product Management Intern · Udaipur</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Built a <strong>10-year cost-benefit model</strong> across 4 tracking platforms: Asana at <strong>₹2.93 lakh</strong> vs. SAP at <strong>₹1 crore</strong> (<strong>97% saving</strong>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="edu-grid reveal">
+        <div class="edu-block">
+          <h5>Education</h5>
+          <h4>BITS Pilani · 2022 – 2026</h4>
+          <p><strong>B.E. Electronics &amp; Communication Engineering</strong><br />Pilani, Rajasthan · Coursework: Computer Programming, Communication Networks, Microprocessors &amp; Interfacing, DSP, Probability &amp; Statistics.</p>
+          <p style="font-size:0.84rem;">MDS Sr. Sec. School, Udaipur (XII, 2021) · KV No.1 Pratapnagar, Udaipur (X, 2019)</p>
+        </div>
+        <div class="edu-block">
+          <h5>Positions of Responsibility</h5>
+          <h4>APOGEE Coordinator · 2024–25</h4>
+          <p>Led a <strong>team of 20</strong> running reception &amp; accommodation for APOGEE 2025, negotiating vendors within budget.</p>
+          <h4>Accommodation Head · 2023–24</h4>
+          <p>Planned room allocation and guest support for <strong>1,200+ visiting participants</strong> at OASIS 2023.</p>
+        </div>
+        <div class="edu-block">
+          <h5>Certifications</h5>
+          <div>
+            <span class="cert-pill">Product Management · NextLeap</span>
+            <span class="cert-pill">Consulting Simulation · Accenture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH & PHILOSOPHY -->
+  <section class="editorial-section" id="research">
+    <div class="editorial-inner">
+      <div class="eyebrow"><span>Academic Work</span><span>2025–2026</span></div>
+      <h2 class="spread-heading reveal">BITS Pilani ECE Research</h2>
+
+      <div class="research-grid">
+        <article class="research-card reveal" data-open="adc" tabindex="0" role="button">
+          <div class="research-num">01</div>
+          <h3>ADC Resolution Optimization for Satellite Receivers</h3>
+          <p>Cadence Virtuoso IC6.1.5 + Spectre + Verilog-A thesis (<strong>BITS F421T</strong>) spanning three adaptive architectures: <strong>DRPC (2 / 8 / 20 mW)</strong>, <strong>MASH 2-2 (1/OSR⁹)</strong>, and <strong>16-bit SAR-LMS</strong> cutting mismatch error from <strong>26 mV to 15 mV</strong>.</p>
+          <div class="research-tags">
+            <span class="r-tag">1.8 V · 27°C</span>
+            <span class="r-tag">SNR_ideal 98.08 dB</span>
+            <span class="r-tag">34-page Thesis</span>
+          </div>
+          <div class="research-meta"><span>BITS F421T · DR. PRASHANT KUMAR</span><span>OPEN DETAILS →</span></div>
+        </article>
+
+        <article class="research-card reveal" data-open="jamming" tabindex="0" role="button">
+          <div class="research-num">02</div>
+          <h3>Cognitive Jamming in Wireless Communication Networks</h3>
+          <p>16-slide literature survey (2020–2025, <strong>ECE F266</strong>) comparing a <strong>SAC + Wolpertinger jammer (1,200 actions)</strong> vs. a <strong>Double DQN + Transformer anti-jammer</strong>—highlighting catastrophic forgetting (<strong>0.079 vs. 0.829</strong> w/ PackNet).</p>
+          <div class="research-tags">
+            <span class="r-tag">MDP · Deep RL</span>
+            <span class="r-tag">1.44M states</span>
+            <span class="r-tag">16-slide Survey</span>
+          </div>
+          <div class="research-meta"><span>ECE F266 · PROF. SANDEEP JOSHI</span><span>OPEN DETAILS →</span></div>
+        </article>
+      </div>
+
+      <div class="pillars reveal">
+        <div class="pillar">
+          <span class="pillar-num">01 / FRAME</span>
+          <h4>Define precisely.</h4>
+          <p>Pin down what actually drives the decision—and separate real evidence from assumptions before writing a single line.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02 / BUILD</span>
+          <h4>Instrument everything.</h4>
+          <p>FastAPI, PySpark, Terraform, React, Win32 Raw Input—clean handoffs with data-quality gates and automated checks.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03 / VERIFY</span>
+          <h4>Measure, don’t guess.</h4>
+          <p>Benchmark driver latency, alert precision, scan cost, and 30-day delayed recall until the solution holds up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURVED ARCH -->
+  <div class="arch-wrapper" aria-hidden="true">
+    <div class="arch-shape" id="archShape"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-heading-wrap reveal">
+        <div class="footer-avatar">
+          <img src="akshat-product.png" alt="Akshat Dwivedi" onerror="this.src='https://avatars.githubusercontent.com/u/323468237?v=4';" />
+        </div>
+        <h2 class="footer-title">Let’s work together</h2>
+      </div>
+
+      <div class="footer-rule-wrap">
+        <div class="footer-orb-pos">
+          <button type="button" class="orb-btn cobalt magnetic" id="copyEmailOrb">
+            <div class="orb-fill"></div>
+            <span>Get in touch</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-pills reveal">
+        <a href="mailto:akshatdwivedi824@gmail.com" class="pill-dark"><span>akshatdwivedi824@gmail.com</span></a>
+        <a href="tel:+918306478579" class="pill-dark"><span>+91 83064 78579</span></a>
+        <a href="https://mulenet-teal.vercel.app" target="_blank" rel="noopener" class="pill-dark"><span>MuleNet Live ↗</span></a>
+        <a href="https://critisizer.onrender.com" target="_blank" rel="noopener" class="pill-dark"><span>critiSizer Live ↗</span></a>
+        <a href="https://akshatdwivedi824.github.io/zepto-case/?v=5" target="_blank" rel="noopener" class="pill-dark"><span>Zepto Case ↗</span></a>
+        <a href="https://akshatdwivedi824.github.io/duolingo-case/" target="_blank" rel="noopener" class="pill-dark"><span>Duolingo Case ↗</span></a>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="fb-group">
+          <div><span class="fb-label">Version</span><span class="fb-val">2026 © Edition</span></div>
+          <div><span class="fb-label">Local time</span><span class="fb-val" id="istTime">--:-- IST</span></div>
+          <div><span class="fb-label">BITS Mail</span><span class="fb-val"><a href="mailto:f20220257@pilani.bits-pilani.ac.in">f20220257@pilani.bits-pilani.ac.in</a></span></div>
+        </div>
+        <div class="fb-group">
+          <div>
+            <span class="fb-label">Links</span>
+            <span class="fb-val" style="display:flex;gap:18px;">
+              <a href="https://www.linkedin.com/in/akshat-dwivedi-a91832258" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/akshatdwivedi824" target="_blank" rel="noopener">GitHub</a>
+              <a href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="preview-window" id="previewWindow" aria-hidden="true">
+    <div class="preview-slider" id="previewSlider"></div>
+  </div>
+  <div class="preview-cursor" id="previewCursor" aria-hidden="true">View</div>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-top">
+      <span style="font-family:var(--mono);font-size:0.74rem;color:var(--muted);" id="drawerKicker">PROJECT</span>
+      <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast">Email copied</div>
+
+  <script>
+    /* HERO SPLIT ARTWORK PHYSICS */
+    const hero = document.getElementById('top');
+    const flankLeft = document.getElementById('flankLeft');
+    const flankRight = document.getElementById('flankRight');
+
+    let targetSplit = 50, currentSplit = 50;
+    let targetShift = 0, currentShift = 0;
+    let targetZoom = 1, currentZoom = 1;
+
+    function animateHero() {
+      currentSplit += (targetSplit - currentSplit) * 0.08;
+      currentShift += (targetShift - currentShift) * 0.08;
+      currentZoom  += (targetZoom  - currentZoom)  * 0.06;
+
+      hero.style.setProperty('--split', currentSplit.toFixed(2) + '%');
+      hero.style.setProperty('--shift', currentShift.toFixed(2) + 'px');
+      hero.style.setProperty('--zoom',  currentZoom.toFixed(4));
+
+      const bias = (currentSplit - 50) / 50;
+      if (window.innerWidth > 960) {
+        flankLeft.style.opacity = Math.max(0.18, Math.min(1, 0.92 + bias * 0.85)).toFixed(3);
+        flankRight.style.opacity = Math.max(0.18, Math.min(1, 0.92 - bias * 0.85)).toFixed(3);
+        flankLeft.style.transform = `translate3d(${(-bias * 16).toFixed(1)}px, 0, 0)`;
+        flankRight.style.transform = `translate3d(${(-bias * 16).toFixed(1)}px, 0, 0)`;
+      }
+      requestAnimationFrame(animateHero);
+    }
+    animateHero();
+
+    function trackPointer(clientX) {
+      const rect = hero.getBoundingClientRect();
+      const norm = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      targetSplit = 100 - norm * 100;
+      targetShift = (0.5 - norm) * 34;
+      targetZoom = 1 + Math.abs(norm - 0.5) * 0.035;
+    }
+
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' && e.buttons === 0) return;
+      trackPointer(e.clientX);
+    });
+    hero.addEventListener('pointerdown', (e) => trackPointer(e.clientX));
+    hero.addEventListener('mouseleave', () => { targetSplit = 50; targetShift = 0; targetZoom = 1; });
+
+    /* DATA-ACCURATE SVG PLATES */
+    const DATA_PLATES = {
+      zepto: `
+        <svg class="svg-plate" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#31155C"/><stop offset="100%" stop-color="#110820"/></linearGradient></defs>
+          <rect width="640" height="400" fill="url(#zg)"/>
+          <text x="36" y="46" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.4">ZEPTO · PER-ORDER EBITDA BRIDGE</text>
+          <text x="604" y="46" text-anchor="end" fill="#C8F31D" font-family="JetBrains Mono, monospace" font-size="13">DRHP · FY26</text>
+          <line x1="36" y1="126" x2="604" y2="126" stroke="rgba(255,255,255,0.22)" stroke-dasharray="6 5"/>
+          <text x="604" y="116" text-anchor="end" fill="rgba(255,255,255,0.65)" font-family="JetBrains Mono, monospace" font-size="12">BREAKEVEN ₹0</text>
+          <rect x="44" y="126" width="84" height="176" rx="8" fill="#F43F5E"/>
+          <text x="86" y="328" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="13">−₹59.4</text>
+          <rect x="160" y="246" width="76" height="56" rx="6" fill="#7C3AED"/>
+          <rect x="256" y="206" width="76" height="40" rx="6" fill="#8B5CF6"/>
+          <rect x="352" y="158" width="76" height="48" rx="6" fill="#A78BFA"/>
+          <rect x="448" y="116" width="76" height="42" rx="6" fill="#22C55E"/>
+          <text x="198" y="328" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="JetBrains Mono, monospace" font-size="11">GATE</text>
+          <text x="294" y="328" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="JetBrains Mono, monospace" font-size="11">VALUE</text>
+          <text x="390" y="328" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="JetBrains Mono, monospace" font-size="11">ADS</text>
+          <text x="486" y="328" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11">CLUB</text>
+          <text x="36" y="376" fill="rgba(255,255,255,0.58)" font-family="JetBrains Mono, monospace" font-size="11">BASE: −₹22.9 (61%)  ·  STRETCH: +₹1.5 (103%)  ·  CEILING ~2,650 ORD/DAY</text>
+        </svg>`,
+
+      duolingo: `
+        <svg class="svg-plate" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#0B3B2B"/>
+          <text x="36" y="46" fill="rgba(255,255,255,0.68)" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.4">DUOLINGO · Q1–Q3 2026 DIVERGENCE</text>
+          <text x="604" y="46" text-anchor="end" fill="#C8F31D" font-family="JetBrains Mono, monospace" font-size="13">64.9M DAU</text>
+          <line x1="48" y1="306" x2="594" y2="306" stroke="rgba(255,255,255,0.22)"/>
+          <line x1="48" y1="100" x2="594" y2="100" stroke="rgba(255,255,255,0.1)" stroke-dasharray="5 5"/>
+          <polyline points="116,186 320,174 524,132" fill="none" stroke="#58CC02" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="116" cy="186" r="7" fill="#58CC02"/><circle cx="320" cy="174" r="7" fill="#58CC02"/>
+          <circle cx="524" cy="132" r="10" fill="#C8F31D" stroke="#0B3B2B" stroke-width="3"/>
+          <text x="116" y="168" text-anchor="middle" fill="#D9F99D" font-family="JetBrains Mono, monospace" font-size="12">21%</text>
+          <text x="320" y="156" text-anchor="middle" fill="#D9F99D" font-family="JetBrains Mono, monospace" font-size="12">23%</text>
+          <text x="524" y="114" text-anchor="middle" fill="#C8F31D" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">+29% DAU</text>
+          <line x1="524" y1="142" x2="524" y2="232" stroke="#F43F5E" stroke-width="3" stroke-dasharray="5 4"/>
+          <circle cx="524" cy="232" r="9" fill="#F43F5E" stroke="#0B3B2B" stroke-width="3"/>
+          <text x="504" y="238" text-anchor="end" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">+14% PAID SUBS (13.1M)</text>
+          <text x="116" y="330" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="JetBrains Mono, monospace" font-size="11">Q1 2026</text>
+          <text x="320" y="330" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="JetBrains Mono, monospace" font-size="11">Q2 2026</text>
+          <text x="524" y="330" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11">Q3 2026</text>
+          <text x="36" y="376" fill="rgba(255,255,255,0.65)" font-family="JetBrains Mono, monospace" font-size="11">15-PT GAP · TOP FIX: REVIEW-BASED STREAK REPAIR (RICE 480)</text>
+        </svg>`,
+
+      adc: `
+        <svg class="svg-plate" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#0E121B"/>
+          <text x="36" y="42" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">BITS F421T · DRPC MODE TRANSITIONS (8 MS)</text>
+          <text x="604" y="42" text-anchor="end" fill="#C8F31D" font-family="JetBrains Mono, monospace" font-size="12">1.8V · 27°C</text>
+          <path d="M40,148 L210,148 M210,148 L210,118 L390,118 M390,118 L390,82 L600,82" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
+          <polyline points="40,268 210,268 210,210 390,210 390,142 600,142" fill="none" stroke="#C8F31D" stroke-width="4"/>
+          <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">
+            <text x="125" y="252" text-anchor="middle" fill="#D9F99D">LOW · 8-bit · 2mW</text>
+            <text x="300" y="194" text-anchor="middle" fill="#D9F99D">MED · 12-bit · 8mW</text>
+            <text x="495" y="126" text-anchor="middle" fill="#C8F31D">HIGH · 16-bit · 20mW</text>
+          </g>
+          <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+            <line x1="210" y1="74" x2="210" y2="288" stroke-dasharray="4 4"/>
+            <line x1="390" y1="74" x2="390" y2="288" stroke-dasharray="4 4"/>
+          </g>
+          <text x="125" y="306" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono, monospace" font-size="11">0 – 1 ms</text>
+          <text x="300" y="306" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono, monospace" font-size="11">1 – 3 ms</text>
+          <text x="495" y="306" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono, monospace" font-size="11">3 – 8 ms</text>
+          <rect x="36" y="328" width="248" height="36" rx="18" fill="rgba(200,243,29,0.12)" stroke="rgba(200,243,29,0.35)"/>
+          <text x="160" y="351" text-anchor="middle" fill="#C8F31D" font-family="JetBrains Mono, monospace" font-size="12">SAR-LMS: 26 → 15 mV</text>
+          <text x="604" y="351" text-anchor="end" fill="rgba(255,255,255,0.65)" font-family="JetBrains Mono, monospace" font-size="11">MASH 2-2: 1/OSR⁹ · 98.08 dB</text>
+        </svg>`,
+
+      jamming: `
+        <svg class="svg-plate" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#181B4A"/>
+          <text x="36" y="42" fill="rgba(255,255,255,0.7)" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">SAC JAMMER ACCURACY VS. ACTION SPACE (XU ET AL., 2022)</text>
+          <line x1="56" y1="300" x2="600" y2="300" stroke="rgba(255,255,255,0.24)"/>
+          <line x1="56" y1="100" x2="600" y2="100" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4 4"/>
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(255,255,255,0.55)">
+            <text x="48" y="304" text-anchor="end">0%</text><text x="48" y="204" text-anchor="end">50%</text><text x="48" y="104" text-anchor="end">100%</text>
+          </g>
+          <rect x="86" y="104" width="20" height="196" rx="3" fill="#2DD4BF"/>
+          <rect x="109" y="118" width="20" height="182" rx="3" fill="#0284C7"/>
+          <rect x="132" y="108" width="20" height="192" rx="3" fill="#94A3B8"/>
+          <rect x="155" y="114" width="20" height="186" rx="3" fill="#CBD5E1"/>
+          <rect x="218" y="114" width="20" height="186" rx="3" fill="#2DD4BF"/>
+          <rect x="241" y="134" width="20" height="166" rx="3" fill="#0284C7"/>
+          <rect x="264" y="130" width="20" height="170" rx="3" fill="#94A3B8"/>
+          <rect x="287" y="196" width="20" height="104" rx="3" fill="#CBD5E1"/>
+          <rect x="350" y="118" width="20" height="182" rx="3" fill="#2DD4BF"/>
+          <rect x="373" y="130" width="20" height="170" rx="3" fill="#0284C7"/>
+          <text x="405" y="290" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="10">0</text>
+          <rect x="482" y="124" width="20" height="176" rx="3" fill="#2DD4BF"/>
+          <rect x="505" y="142" width="20" height="158" rx="3" fill="#0284C7"/>
+          <text x="537" y="290" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="10">0</text>
+          <g font-family="JetBrains Mono, monospace" font-size="12" fill="rgba(255,255,255,0.75)" text-anchor="middle">
+            <text x="130" y="324">20</text><text x="262" y="324">150</text><text x="394" y="324">600</text><text x="526" y="324">1,200</text>
+          </g>
+          <text x="36" y="368" fill="#5EEAD4" font-family="JetBrains Mono, monospace" font-size="11">■ Improved-SAC  ■ Original SAC   ·   ONLY SAC CONVERGES AT 600+ ACTIONS</text>
+        </svg>`
+    };
+
+    const MULENET_RAW = 'https://raw.githubusercontent.com/akshatdwivedi824/mulenet/main/docs';
+    const CRITI_RAW = 'https://raw.githubusercontent.com/akshatdwivedi824/critiSizer/main/docs/img';
+    const STYLO_RAW = 'https://raw.githubusercontent.com/akshatdwivedi824/stylo/main';
+
+    const PROJECTS = [
+      {
+        id: 'mulenet', idx: '01', title: 'MuleNet',
+        hook: 'Graph-based UPI money-mule ring detection, SHAP explainability & AWS platform.',
+        pill: '−87% alerts', role: 'ML · AWS · Full-Stack', year: 'Dec 2026',
+        cover: `${MULENET_RAW}/demo.gif`, coverLabel: 'MuleNet · Live Replay',
+        gallery: [
+          { src: `${MULENET_RAW}/demo.gif`, caption: 'Triaging the alert queue and replaying a mule ring’s payments in order' },
+          { src: `${MULENET_RAW}/queue.png`, caption: 'Risk-ranked alert queue (keyboard-driven: j/k/e/d/c/g) & money-flow graph' },
+          { src: `${MULENET_RAW}/ring.png`, caption: 'Ring DR016 — full ring view with animated flow & controller-phone flag' },
+          { src: `${MULENET_RAW}/ledger.png`, caption: 'Payment ledger showing hold times before funds move on' },
+          { src: `${MULENET_RAW}/case-file.png`, caption: 'FIU-IND STR case-file draft with auto-written narrative (prints to PDF)' },
+          { src: `${MULENET_RAW}/performance.png`, caption: 'Rules vs. LightGBM (PR-AUC 0.99 vs. 0.60, 87% fewer alerts)' }
+        ],
+        lead: 'Graph-based money-mule detection across 224k simulated UPI payments—grouping unreported layer-2/3 mules into rings, explaining every flag via SHAP, and drafting STR case files.',
+        stats: [['1,531→195', 'Alerts for 92% catch rate'], ['98.5%', 'Top-200 precision (PR-AUC 0.99)'], ['30 / 30', 'Rings recovered (98% purity)']],
+        sections: [
+          ['Model & Evaluation (Ring-Grouped 5-Fold CV)', [
+            '25 behavioural & network features with LightGBM; finds 94% unreported layer-2/3 mules in the top 200 alerts.',
+            'Louvain community detection + shared-phone links flag controller devices across chain, fan-out, scatter-gather, and cycle rings.'
+          ]],
+          ['Analyst Workbench & AWS Platform', [
+            'FastAPI (10 endpoints, under 50 ms) + React/TypeScript + React Flow workbench; deployed on Render & Vercel at zero cost.',
+            'AWS (S3, Lambda, Athena, Glue, IAM, Iceberg) via Terraform; PySpark ETL, daily Airflow DAG with data-quality gates, 97% scan reduction, 33 automated checks pass.'
+          ]]
+        ],
+        caveat: 'Trained and evaluated on a synthetic UPI dataset grounded in documented mule typologies and Indian payment rules. Absolute numbers will be lower on real bank data; the gap versus fixed rules is the core result.',
+        links: [
+          { label: 'Live demo ↗', href: 'https://mulenet-teal.vercel.app', primary: true },
+          { label: 'API docs ↗', href: 'https://mulenet-api-kj1q.onrender.com/docs' },
+          { label: 'GitHub repo ↗', href: 'https://github.com/akshatdwivedi824/mulenet' }
+        ]
+      },
+      {
+        id: 'critisizer', idx: '02', title: 'critiSizer',
+        hook: 'Public policy scorecard on 6 criteria with word-for-word quote verification.',
+        pill: '354 tests', role: 'Design & Full-Stack', year: 'Oct–Nov 2026',
+        cover: `${CRITI_RAW}/home.png`, coverLabel: 'critiSizer · Scorecard',
+        gallery: [
+          { src: `${CRITI_RAW}/home.png`, caption: 'Home page — policy cards with miniature six-axis hexagons & search' },
+          { src: `${CRITI_RAW}/policy.png`, caption: 'Policy detail — six-axis hexagon, aspect states, indicators & verbatim quotes' }
+        ],
+        lead: 'Live platform rating government policies on 6 criteria (0–100) with a hexagon scorecard and policy Compare view—every score backed by a source quote verified word-for-word.',
+        stats: [['354', 'Automated tests passing'], ['6 axes', 'Score once 4/6 assessed'], ['4 wks', 'Solo build (Oct–Nov 2026)']],
+        sections: [
+          ['Evidence-First Pipeline', [
+            'Gemini drafts per-aspect indicators → automated quote verifier checks every quote word-for-word against the source text → human reviewer approval gate.',
+            'Data-completeness rule: overall score is shown only once at least 4 of 6 criteria are assessed.'
+          ]],
+          ['Engineering', ['Python, FastAPI, PostgreSQL, Redis (fails open), Docker, GitHub Actions CI, deployed on Render.']]
+        ],
+        caveat: 'Negatives only, by design: a higher score represents more documented criticism, not an overall verdict on policy quality.',
+        links: [
+          { label: 'Live app ↗', href: 'https://critisizer.onrender.com', primary: true },
+          { label: 'GitHub repo ↗', href: 'https://github.com/akshatdwivedi824/critiSizer' }
+        ]
+      },
+      {
+        id: 'stylo', idx: '03', title: 'STYLO',
+        hook: 'Turns a Windows Precision Touchpad into a 5-voice instrument with 13 pedals & looper.',
+        pill: '32→8 ms', role: 'Win32 HID · WASAPI', year: 'Dec 2026',
+        cover: `${STYLO_RAW}/preview.png`, coverLabel: 'STYLO · Touchpad Synth',
+        gallery: [{ src: `${STYLO_RAW}/preview.png`, caption: 'STYLO PySide6 interface — touchpad synth, pedalboard & 16-layer looper' }],
+        lead: 'Turns a Windows laptop’s Precision Touchpad into a playable five-voice polyphonic instrument—with 6 instruments, 8 drums, 13 hot-swappable effects, a 16-layer looper, and WAV recording.',
+        stats: [['1–2 ms', 'Per 10.7 ms audio block'], ['32→8ms', 'Low-latency driver path'], ['7 modes', 'Benchmarked WASAPI/audio']],
+        sections: [
+          ['Input, DSP & Threading', [
+            'Parses raw 5-finger multi-touch HID reports via Win32 Raw Input & hid.dll; multithreaded real-time audio engine in Python, NumPy/SciPy & PySide6 (Qt).',
+            '6 synthesized instruments, 8 drums, 13 hot-swappable effects, 16-layer looper with optional SNAP, and two-octave laptop-keyboard mode.'
+          ]],
+          ['Root-Cause Audio Diagnostics', [
+            'Self-diagnostic tool benchmarked latency & underruns across 7 Windows audio driver modes; report traced lag and crackle to a virtual audio driver and uncovered a 32 ms → 8 ms low-latency path.'
+          ]]
+        ],
+        caveat: null,
+        links: [{ label: 'GitHub repo ↗', href: 'https://github.com/akshatdwivedi824/stylo', primary: true }]
+      },
+      {
+        id: 'zepto', idx: '04', title: 'Zepto’s ₹59',
+        hook: 'Closing the Q4 FY26 per-order EBITDA gap without losing high-value customers.',
+        pill: 'Base 61%', role: 'Product Strategy Case', year: 'Dec 2026',
+        svgKey: 'zepto', subtitle: 'Q4 FY26 adjusted EBITDA loss bridge grounded in updated DRHP filings',
+        lead: 'Models how Zepto moves from a Q4 FY26 adjusted EBITDA loss of ₹59.4/order toward breakeven—showing volume alone hits a ~2,650 orders/store/day ceiling.',
+        stats: [['−₹59.4', 'Q4 FY26 loss / order'], ['−₹22.9', 'Base case (₹36.5 recov.)'], ['+₹1.5', 'Stretch case (103%)']],
+        sections: [
+          ['Key Findings from Updated DRHP', [
+            'Zepto leads throughput at 2,140 orders/store/day (vs. Blinkit 1,425, Instamart 1,093) — yet NRV is ₹387 (23–26% lower). Catchment ceiling (~2,650/day) closes only ~₹8.5–9.',
+            'Revenue doubled from ₹11,110 Cr (FY25) to ₹22,624 Cr (FY26); ads grew +151% to ₹1,636 Cr (7.2% of revenue).',
+            'Zepto Club math: +₹99 fee − ₹180 cashback = −₹81/member at 100% redemption.'
+          ]],
+          ['Four Prioritised Moves', ['1. Gate expansion  2. Hold the value line  3. Grow ad yield & premium mix  4. Run leaner while redesigning Zepto Club.']]
+        ],
+        caveat: 'Lever sizes and the catchment model are author estimates. Combined recovery is an illustrative sensitivity, not a forecast; overlapping levers make totals upper bounds.',
+        links: [
+          { label: 'Open interactive deck ↗', href: 'https://akshatdwivedi824.github.io/zepto-case/?v=5', primary: true },
+          { label: 'GitHub repo ↗', href: 'https://github.com/akshatdwivedi824/zepto-case' }
+        ]
+      },
+      {
+        id: 'duolingo', idx: '05', title: 'Duolingo',
+        hook: 'Why +29% DAU growth isn’t lifting paid subs past +14%—and the 30-day recall fix.',
+        pill: 'RICE 480', role: 'Retention & Product Case', year: 'Dec 2026',
+        svgKey: 'duolingo', subtitle: '“Duolingo Is Winning the Wrong Game” — 16-Slide Interactive Deck',
+        lead: 'Grounded in SEC filings through Q3 2026 (Nov 2026). After Duolingo’s 2026 pivot traded >$50M in near-term bookings for growth, DAUs re-accelerated (21% → 23% → 29% to 64.9M)—while paid subs rose only +14% to 13.1M.',
+        stats: [['64.9M', 'DAUs · Q3 2026 (+29% YoY)'], ['13.1M', 'Paid subs (+14% YoY)'], ['$1.04B', 'FY25 rev · 29.5% EBITDA']],
+        funnel: [
+          { step: '01 · Acquire', name: 'Viral Owl', desc: 'Math, Music, Chess ramps' },
+          { step: '02 · Habit', name: 'Streaks & Energy', desc: 'Where tuning stops' },
+          { step: '03 · Plateau', name: 'A2/B1 Wall', desc: 'Paid value gap', leak: true },
+          { step: '04 · Churn', name: 'Freeze / Quit', desc: 'High streak, low recall', leak: true }
+        ],
+        rice: [
+          { name: 'Review-Based Streak Repair', score: 'RICE 480', pct: 100, note: 'High Reach · Impact 2 · 80% Conf · Low Effort — replace passive freezes with a 5-min spaced-repetition recall quiz.' },
+          { name: 'CEFR Ability Milestones', score: 'RICE 280', pct: 58, note: 'Med Reach · Impact 3 · 70% Conf · Med Effort — real checkpoints paired with Video Call now inside Super.' },
+          { name: 'Periodic Blind Memory Checks', score: 'RICE 192', pct: 40, note: 'Med Reach · Impact 2 · 60% Conf · Med Effort — unannounced hint-free Day-30 recall prompts.' }
+        ],
+        sections: [
+          ['Key Strategic Tension & Metric Pair', [
+            'CEO Luis von Ahn (Q3 2025): cutting free energy from 25 to 24 units makes more money—but cuts DAUs. Tightening paywalls cannot fix durable conversion.',
+            'North Star Pair: 30-Day Delayed Recall Rate (primary) + D30 Active Streak Health (guardrail), targeted at Serious Learners (~30% hypothesis) without disrupting Casual Habit-Keepers (~55%).'
+          ]]
+        ],
+        caveat: 'Public financials trace to SEC filings and Q3 2026 earnings (Nov 3, 2026). Learner segments (55/30/15) and RICE scores are directional author hypotheses.',
+        links: [{ label: 'Open interactive deck ↗', href: 'https://akshatdwivedi824.github.io/duolingo-case/', primary: true }]
+      }
+    ];
+
+    const EXTRA_RESEARCH = {
+      adc: {
+        id: 'adc', title: 'ADC Resolution Optimization for Satellite Receivers',
+        role: 'UG Thesis (BITS F421T) · 34 pages', year: '2025–2026', svgKey: 'adc',
+        subtitle: 'Supervised by Dr. Prashant Kumar · BITS Pilani (1.8 V, 27°C, Spectre)',
+        lead: 'Addresses fixed-resolution ADC power waste under varying satellite signal strength by modeling three complementary adaptive architectures inside Cadence Virtuoso IC6.1.5 using Verilog-A behavioral blocks.',
+        stats: [['2/8/20 mW', 'DRPC modes (8/12/16-bit)'], ['98.08 dB', 'Ideal 16-bit SNR'], ['26→15 mV', 'SAR-LMS mismatch error']],
+        sections: [
+          ['Three Modeled Architectures', [
+            'Dynamic Resolution Power Controller (DRPC): Envelope detector V_ENV = LPF(|V_INP − V_INN|) drives hysteresis-stabilized switching across LOW (8-bit, 2 mW), MED (12-bit, 8 mW), and HIGH (16-bit, 20 mW) modes over an 8 ms transient run.',
+            'Optimized MASH 2-2 Delta-Sigma ADC: Cascaded 2nd-order stages with digital noise cancellation achieving NTF(z) ≈ (1 − z⁻¹)⁴ (4th-order shaping, P_Q ∝ 1/OSR⁹); simulated at f_s = 1 MHz, f_in = 10 kHz, 0.4 V.',
+            '16-bit SAR ADC with LMS Background Calibration: Coefficient update w(n+1) = w(n) + μe(n)x(n). In an 8-bit simulation with 25% capacitor mismatch (f_s = 1 MHz, f_in = 10 kHz), calibration error dropped from 26 mV to 15 mV.'
+          ]]
+        ],
+        caveat: 'Behavioral Verilog-A & mixed-signal hierarchy simulations (not post-layout transistor tapeout). Thesis notes transistor-level layout, PVT/Monte Carlo corners, and radiation hardening as future scope.',
+        links: [{ label: 'Thesis PDF ↓', href: 'thesis.pdf', primary: true }]
+      },
+      jamming: {
+        id: 'jamming', title: 'Cognitive Jamming in Wireless Communication Networks',
+        role: 'SOP (ECE F266) · 16-slide survey', year: '2025–2026', svgKey: 'jamming',
+        subtitle: 'Supervised by Prof. Sandeep Joshi · RL Jamming & Anti-Jamming (2020–2025)',
+        lead: 'Examines why wireless jamming is uniquely hard ($10 USB SDR jams 20 MHz at 100 mW; must be countered at PHY layer) and how deep reinforcement learning transforms both attack and defense.',
+        stats: [['1,200', 'SAC discrete actions'], ['~20%×5', 'Learned random hopping'], ['0.079→0.829', 'Forgetting vs. PackNet']],
+        sections: [
+          ['Case Study I — SAC + Wolpertinger Jammer (Xu et al., Entropy 2022)', [
+            '4 modulations × 30 powers × 10 frequencies = 1,200 actions (up to 1.44M states). Continuous proto-action → KNN → Q-network selection.',
+            'At 600+ actions, vanilla Q-learning and DQN collapse to 0% convergence; Improved-SAC sustains ~90%+ at 600 and ~88% at 1,200.'
+          ]],
+          ['Case Study II — Double DQN + Transformer Anti-Jammer (Xu et al., IEEE Access 2020)', [
+            'Operates on raw historical spectrum waterfalls (M = 400 slots) with self-attention; defeats sensing-based jammers by converging to near-uniform ~20% random channel selection across 5 channels.',
+            'Sweep-jamming SINR: DDQN+Transformer reaches 14 (~350 slots) vs. DQN 13 (~500 slots); Transformer (13) beats CNN (12).'
+          ]],
+          ['2020–2025 Trajectory & Core Open Problem', [
+            'Davaslioglu et al. (2024) quantify catastrophic forgetting when jamming patterns shift (0.079 reward vs. 0.829 with PackNet). Jia et al. (2024–25) unify game theory, RL & transfer RL.',
+            'Central shift: from “Can an RL agent learn at all?” to “Can it stay robust against an equally adaptive, non-stationary opponent?”'
+          ]]
+        ],
+        caveat: null,
+        links: [{ label: 'Survey Deck PDF ↓', href: 'cognitive-jamming.pdf', primary: true }]
+      }
+    };
+
+    const ALL_MAP = {};
+    PROJECTS.forEach(p => ALL_MAP[p.id] = p);
+    Object.assign(ALL_MAP, EXTRA_RESEARCH);
+
+    function visualHTML(item) {
+      if (item.cover) return `<div class="shot-tile" data-open="${item.id}"><img src="${item.cover}" alt="${item.title} screenshot" loading="lazy" /><span class="shot-label">${item.coverLabel || item.title}</span></div>`;
+      return `<div class="shot-tile" data-open="${item.id}">${DATA_PLATES[item.svgKey] || ''}</div>`;
+    }
+    function shotCard(id, src, label) {
+      return `<div class="reel-item"><div class="shot-tile" data-open="${id}"><img src="${src}" alt="${label}" loading="lazy" /><span class="shot-label">${label}</span></div></div>`;
+    }
+
+    (function runPreloader() {
+      const pre = document.getElementById('preloader'), word = document.getElementById('preloaderWord');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pre.remove(); return; }
+      const words = ['Hello', 'नमस्ते', 'Bonjour', 'Hola', 'Ciao', 'こんにちは', 'Hallo', 'مرحبا', 'Akshat'];
+      let i = 0;
+      const step = () => {
+        i++;
+        if (i < words.length) {
+          word.textContent = words[i];
+          setTimeout(step, i === words.length - 1 ? 280 : 155);
+        } else {
+          setTimeout(() => pre.classList.add('done'), 180);
+          setTimeout(() => pre.remove(), 1150);
+        }
+      };
+      setTimeout(step, 380);
+    })();
+
+    const reelTop = document.getElementById('reelTop');
+    const reelBottom = document.getElementById('reelBottom');
+    const archShape = document.getElementById('archShape');
+
+    function scrollPhysics() {
+      if (window.innerWidth > 700) {
+        const rr = reelTop.getBoundingClientRect();
+        const prog = Math.max(-1, Math.min(1, (window.innerHeight * 0.5 - rr.top) / window.innerHeight));
+        reelTop.style.transform = `translate3d(${prog * 4.8}%, 0, 0)`;
+        reelBottom.style.transform = `translate3d(${-prog * 4.8}%, 0, 0)`;
+      }
+      const ar = archShape.parentElement.getBoundingClientRect();
+      const ap = Math.max(0, Math.min(1, (window.innerHeight - ar.top) / window.innerHeight));
+      archShape.style.transform = `scaleY(${Math.max(0.08, 1 - ap * 0.9)})`;
+      requestAnimationFrame(scrollPhysics);
+    }
+    scrollPhysics();
+
+    document.getElementById('workList').innerHTML = PROJECTS.map((p, i) => `
+      <div class="work-row reveal" data-idx="${i}" data-open="${p.id}" tabindex="0" role="button" aria-label="Open ${p.title} case study">
+        <span class="work-idx">${p.idx}</span>
+        <div><h3 class="work-row-name">${p.title}</h3><p class="work-row-hook">${p.hook}</p></div>
+        <span class="work-pill-metric">${p.pill}</span>
+        <div class="work-row-meta"><strong>${p.role}</strong><span>${p.year}</span></div>
+      </div>`).join('');
+
+    const previewSlider = document.getElementById('previewSlider');
+    const previewWindow = document.getElementById('previewWindow');
+    const previewCursor = document.getElementById('previewCursor');
+    previewSlider.innerHTML = PROJECTS.map(p => `<div class="preview-slide">${visualHTML(p)}</div>`).join('');
+
+    reelTop.innerHTML =
+      shotCard('mulenet', `${MULENET_RAW}/queue.png`, 'MuleNet · Alert Queue') +
+      shotCard('critisizer', `${CRITI_RAW}/home.png`, 'critiSizer · Policy Grid') +
+      shotCard('stylo', `${STYLO_RAW}/preview.png`, 'STYLO · Touchpad Synth') +
+      shotCard('mulenet', `${MULENET_RAW}/ring.png`, 'MuleNet · Ring Replay');
+
+    reelBottom.innerHTML =
+      `<div class="reel-item">${visualHTML(PROJECTS[3])}</div>` +
+      shotCard('critisizer', `${CRITI_RAW}/policy.png`, 'critiSizer · Evidence Hexagon') +
+      `<div class="reel-item">${visualHTML(PROJECTS[4])}</div>` +
+      shotCard('mulenet', `${MULENET_RAW}/performance.png`, 'MuleNet · PR-AUC 0.99');
+
+    let px = 0, py = 0, cx = 0, cy = 0, kx = 0, ky = 0;
+    function movePreview() {
+      cx += (px - cx) * 0.1; cy += (py - cy) * 0.1;
+      kx += (px - kx) * 0.18; ky += (py - ky) * 0.18;
+      previewWindow.style.left = cx + 'px'; previewWindow.style.top = cy + 'px';
+      previewCursor.style.left = kx + 'px'; previewCursor.style.top = ky + 'px';
+      requestAnimationFrame(movePreview);
+    }
+    movePreview();
+
+    document.querySelectorAll('.work-row').forEach(row => {
+      row.addEventListener('mouseenter', (e) => {
+        if (window.innerWidth <= 900) return;
+        previewSlider.style.transform = `translateY(${Number(row.dataset.idx) * -280}px)`;
+        px = e.clientX; py = e.clientY;
+        previewWindow.classList.add('active'); previewCursor.classList.add('active');
+      });
+      row.addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; });
+      row.addEventListener('mouseleave', () => { previewWindow.classList.remove('active'); previewCursor.classList.remove('active'); });
+    });
+
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.34}px, ${(e.clientY - r.top - r.height / 2) * 0.34}px)`;
+      });
+      btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0, 0)');
+    });
+
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const drawerBody = document.getElementById('drawerBody');
+    const drawerKicker = document.getElementById('drawerKicker');
+
+    function openItem(id) {
+      const p = ALL_MAP[id]; if (!p) return;
+      drawerKicker.textContent = `${p.role.toUpperCase()} · ${p.year}`;
+      let mediaHTML = '';
+      if (p.gallery && p.gallery.length) {
+        mediaHTML = `
+          <div class="drawer-stage"><img id="drawerMainImg" src="${p.gallery[0].src}" alt="${p.gallery[0].caption}" /></div>
+          <div class="drawer-caption"><span id="drawerCaption">${p.gallery[0].caption}</span><span id="drawerCounter">1 / ${p.gallery.length}</span></div>
+          ${p.gallery.length > 1 ? `<div class="gallery-thumbs">${p.gallery.map((g, i) => `
+            <button type="button" class="g-thumb ${i === 0 ? 'active' : ''}" data-gidx="${i}" data-pid="${p.id}" aria-label="View screenshot ${i + 1}">
+              <img src="${g.src}" alt="${g.caption}" loading="lazy" />
+            </button>`).join('')}</div>` : ''}`;
+      } else if (p.svgKey) {
+        mediaHTML = `<div class="drawer-stage">${DATA_PLATES[p.svgKey]}</div>`;
+      }
+
+      const funnelHTML = p.funnel ? `
+        <div class="d-sec"><h4>4-Stage Retention Leak</h4>
+          <div class="funnel-strip">${p.funnel.map(f => `<div class="f-step ${f.leak ? 'leak' : ''}"><span>${f.step}</span><strong>${f.name}</strong><small>${f.desc}</small></div>`).join('')}</div>
+        </div>` : '';
+
+      const riceHTML = p.rice ? `
+        <div class="d-sec"><h4>Prioritised Experiments (RICE)</h4>
+          <div class="rice-bars">${p.rice.map(r => `
+            <div class="rice-row"><strong>${r.name}</strong><span class="rice-score">${r.score}</span>
+              <div class="rice-track"><div class="rice-fill" style="width:${r.pct}%;"></div></div>
+              <div class="rice-note">${r.note}</div>
+            </div>`).join('')}</div>
+        </div>` : '';
+
+      drawerBody.innerHTML = `
+        ${mediaHTML}
+        <h2 class="drawer-title" id="drawerTitle">${p.title}</h2>
+        ${p.subtitle ? `<p class="drawer-subtitle">${p.subtitle}</p>` : ''}
+        <p class="drawer-lead">${p.lead}</p>
+        <div class="d-stats">${p.stats.map(s => `<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join('')}</div>
+        ${funnelHTML}
+        ${riceHTML}
+        ${p.sections.map(s => `<div class="d-sec"><h4>${s[0]}</h4><ul class="d-list">${s[1].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
+        ${p.caveat ? `<div class="d-caveat"><strong>Scope note:</strong> ${p.caveat}</div>` : ''}
+        <div class="d-actions">
+          ${p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener" class="${l.primary ? 'btn-solid' : 'btn-line'}">${l.label}</a>`).join('')}
+          <button type="button" class="btn-line" onclick="copyEmail()">Email about ${p.title}</button>
+        </div>`;
+
+      drawer.classList.add('open'); backdrop.classList.add('open');
+      previewWindow.classList.remove('active'); previewCursor.classList.remove('active');
+      document.body.style.overflow = 'hidden'; drawer.scrollTop = 0;
+    }
+
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); document.body.style.overflow = ''; }
+
+    document.addEventListener('click', (e) => {
+      const thumb = e.target.closest('.g-thumb');
+      if (thumb) {
+        const p = ALL_MAP[thumb.dataset.pid], i = Number(thumb.dataset.gidx), item = p.gallery[i];
+        document.getElementById('drawerMainImg').src = item.src;
+        document.getElementById('drawerMainImg').alt = item.caption;
+        document.getElementById('drawerCaption').textContent = item.caption;
+        document.getElementById('drawerCounter').textContent = `${i + 1} / ${p.gallery.length}`;
+        document.querySelectorAll('.g-thumb').forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active'); return;
+      }
+      const trigger = e.target.closest('[data-open]');
+      if (trigger) openItem(trigger.dataset.open);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeDrawer(); return; }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')) { e.preventDefault(); openItem(e.target.dataset.open); }
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    const toast = document.getElementById('toast'); let tt;
+    function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2800); }
+    function copyEmail() {
+      const email = 'akshatdwivedi824@gmail.com';
+      if (navigator.clipboard) navigator.clipboard.writeText(email).then(() => showToast('Copied akshatdwivedi824@gmail.com'));
+      else showToast(email);
+    }
+    document.getElementById('copyEmailOrb').addEventListener('click', copyEmail);
+
+    function updateIST() {
+      const str = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+      document.getElementById('istTime').textContent = `${str} IST`;
+    }
+    updateIST(); setInterval(updateIST, 15000);
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
